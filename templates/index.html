@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age & Gender Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f4f4;
+            padding-top: 40px;
+        }
+        .box {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        img {
+            margin-top: 15px;
+            width: 250px;
+            border-radius: 10px;
+        }
+        button {
+            padding: 8px 16px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Age & Gender Prediction</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if gender %}
+        <h3>Gender: {{ gender }}</h3>
+        <h3>Age Range: {{ age }}</h3>
+        <img src="{{ image }}">
+    {% endif %}
+</div>
+
+</body>
+</html>
